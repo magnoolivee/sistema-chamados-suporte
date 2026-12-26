@@ -1,0 +1,30 @@
+CREATE DATABASE IF NOT EXISTS chamados_suporte;
+USE chamados_suporte;
+
+CREATE TABLE usuario (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  nome VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  perfil VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE chamado (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  titulo VARCHAR(150) NOT NULL,
+  descricao TEXT NOT NULL,
+  prioridade VARCHAR(10) NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'ABERTO',
+  usuario_id BIGINT NOT NULL,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (usuario_id) REFERENCES usuario(id)
+);
+
+CREATE TABLE comentario (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  texto TEXT NOT NULL,
+  chamado_id BIGINT NOT NULL,
+  usuario_id BIGINT NOT NULL,
+  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (chamado_id) REFERENCES chamado(id),
+  FOREIGN KEY (usuario_id) REFERENCES usuario(id)
+);
