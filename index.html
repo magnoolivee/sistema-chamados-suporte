@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de Chamados de Suporte</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;color:#222}
+header{background:#0b5cad;color:#fff;padding:20px}
+main{max-width:900px;margin:20px auto;padding:0 16px}
+.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px #0002}
+input,select,textarea,button{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{background:#0b5cad;color:#fff;border:0;cursor:pointer;font-weight:bold}
+.chamado{border-left:5px solid #0b5cad;padding:10px;margin:10px 0;background:#fafafa}
+.badge{display:inline-block;background:#e8f1fb;border-radius:12px;padding:2px 10px;font-size:12px;margin-right:6px}
+</style>
+</head>
+<body>
+<header><h1>Sistema de Chamados de Suporte</h1><p>Projeto acadêmico — Java, Spring Boot, API REST e MySQL. Demonstração visual no GitHub Pages.</p></header>
+<main>
+<section class="card">
+<h2>Abrir chamado</h2>
+<input id="titulo" placeholder="Título do chamado">
+<textarea id="descricao" placeholder="Descreva o problema"></textarea>
+<select id="prioridade"><option>Baixa</option><option selected>Média</option><option>Alta</option></select>
+<button onclick="abrir()">Abrir chamado</button>
+</section>
+<section class="card">
+<h2>Chamados</h2>
+<select id="filtro" onchange="render()"><option value="">Todos os status</option><option>ABERTO</option><option>EM ANDAMENTO</option><option>RESOLVIDO</option><option>FECHADO</option></select>
+<div id="lista"></div>
+</section>
+</main>
+<script>
+let chamados=JSON.parse(localStorage.getItem('chamados')||'[]');
+if(!chamados.length){chamados=[{titulo:'Sistema lento no setor de atendimento',descricao:'Usuários relatam lentidão ao abrir o sistema.',prioridade:'Alta',status:'ABERTO'},{titulo:'Erro ao imprimir relatório',descricao:'Relatório mensal não gera PDF.',prioridade:'Média',status:'EM ANDAMENTO'}];salvar()}
+function salvar(){localStorage.setItem('chamados',JSON.stringify(chamados))}
+function abrir(){const t=document.getElementById('titulo').value.trim();if(!t)return alert('Informe o título');chamados.unshift({titulo:t,descricao:document.getElementById('descricao').value,prioridade:document.getElementById('prioridade').value,status:'ABERTO'});salvar();render()}
+function mudar(i,s){chamados[i].status=s;salvar();render()}
+function render(){const f=document.getElementById('filtro').value;document.getElementById('lista').innerHTML=chamados.map((c,i)=>({c,i})).filter(x=>!f||x.c.status===f).map(({c,i})=>`<div class="chamado"><strong>${c.titulo}</strong><p>${c.descricao||''}</p><span class="badge">${c.status}</span><span class="badge">Prioridade ${c.prioridade}</span><select onchange="mudar(${i},this.value)"><option ${c.status=='ABERTO'?'selected':''}>ABERTO</option><option ${c.status=='EM ANDAMENTO'?'selected':''}>EM ANDAMENTO</option><option ${c.status=='RESOLVIDO'?'selected':''}>RESOLVIDO</option><option ${c.status=='FECHADO'?'selected':''}>FECHADO</option></select></div>`).join('')||'<p>Nenhum chamado.</p>'}
+render();
+</script>
+</body>
+</html>
