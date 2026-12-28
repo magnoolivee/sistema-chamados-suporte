@@ -2,7 +2,7 @@
 
 Projeto acadêmico de um sistema de chamados, pensado para a rotina de sustentação de sistemas: o usuário abre o chamado, o analista acompanha status, prioridade e histórico até a solução.
 
-## ▶ Demonstração ao vivo
+## ▶ Demonstração 
 **https://magnoolivee.github.io/sistema-chamados-suporte/**
 
 ## 🎬 O projeto funcionando
