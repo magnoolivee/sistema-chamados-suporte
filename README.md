@@ -5,9 +5,6 @@ Projeto acadêmico de um sistema de chamados, pensado para a rotina de sustenta�
 ## ▶ Demonstração ao vivo
 **https://magnoolivee.github.io/sistema-chamados-suporte/**
 
-## 📂 Repositório
-**https://github.com/magnoolivee/sistema-chamados-suporte**
-
 ## 🎬 O projeto funcionando
 ![Demonstração do sistema de chamados](docs/demo.svg)
 
