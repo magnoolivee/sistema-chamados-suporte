@@ -2,6 +2,8 @@
 
 Projeto acadêmico de um sistema de chamados, pensado para a rotina de sustentação de sistemas: o usuário abre o chamado, o analista acompanha status, prioridade e histórico até a solução.
 
+**Demonstração online:** https://magnoolivee.github.io/sistema-chamados-suporte/
+
 ## Tecnologias
 Java, Spring Boot, API REST, MySQL, HTML, CSS e JavaScript.
 
