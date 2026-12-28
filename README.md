@@ -5,8 +5,6 @@ Projeto acadêmico de um sistema de chamados, pensado para a rotina de sustenta�
 ## ▶ Link da pagina de demonstração 
 **https://magnoolivee.github.io/sistema-chamados-suporte/**
 
-![Demonstração do sistema de chamados](docs/demo.svg)
-
 ## Tecnologias
 Java, Spring Boot, API REST, MySQL, HTML, CSS e JavaScript.
 
@@ -22,3 +20,7 @@ O script inicial está em `banco/schema.sql`, com as tabelas `usuario`, `chamado
 
 ## O que estou aprendendo
 Modelagem de dados, relacionamento entre tabelas, consultas SQL e organização de um sistema de suporte do zero.
+## VISUAL
+![Demonstração do sistema de chamados](docs/demo.svg)
+
+
